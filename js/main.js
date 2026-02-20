@@ -98,6 +98,9 @@ class Game {
     if (this.state === "MAIN_MENU") {
       this.mainMenuUpdate();
 
+    } else if (this.state === "CHARACTER_SELECT") {
+      this.characterSelectUpdate();
+
     } else if (this.state === "GAMEPLAY") {
       this.gameplayUpdate();
 
@@ -120,20 +123,46 @@ class Game {
   // --- MAIN_MENU ----------------------------------------------------------
   mainMenuUpdate() {
     const startScreen = document.getElementById('start-screen');
+    const charScreen  = document.getElementById('character-select-screen');
     const gameScreen  = document.getElementById('game-screen');
 
-    // Show start screen, hide game screen
+    // Show start screen, hide everything else
     gameScreen.classList.add('hidden');
+    charScreen.classList.add('hidden');
+    charScreen.classList.remove('fade-out');
     startScreen.classList.remove('hidden', 'fade-out');
+
+    // Reset character selection state
+    this.selectedCharacter = null;
+  }
+
+  // --- CHARACTER_SELECT ---------------------------------------------------
+  characterSelectUpdate() {
+    const startScreen = document.getElementById('start-screen');
+    const charScreen  = document.getElementById('character-select-screen');
+
+    // Fade out start screen, show character select
+    startScreen.classList.add('fade-out');
+    startScreen.addEventListener('transitionend', () => {
+      startScreen.classList.add('hidden');
+      charScreen.classList.remove('hidden', 'fade-out');
+    }, { once: true });
+
+    // Reset selection UI
+    this.selectedCharacter = null;
+    const startBtn = document.getElementById('char-start');
+    startBtn.disabled = true;
+    const highlight = document.getElementById('char-highlight');
+    highlight.classList.add('hidden');
   }
 
   // --- GAMEPLAY -----------------------------------------------------------
   gameplayUpdate() {
-    const startScreen = document.getElementById('start-screen');
+    const charScreen  = document.getElementById('character-select-screen');
     const gameScreen  = document.getElementById('game-screen');
 
-    // Create a fresh card game (shuffled deck, dealt hands, etc.)
-    const freshState = createGameState();
+    // Create a fresh card game with the selected character
+    const freshState = createGameState(this.selectedCharacter);
 
     // Copy every property into our Game object so the rest of the
     // codebase can keep using game._gameData as the state object
@@ -145,10 +174,10 @@ class Game {
     this.attackActive  = freshState.attackActive ?? false;
     this.attackTimer   = freshState.attackTimer  ?? 0;
 
-    // Transition screens: fade out menu, show game
-    startScreen.classList.add('fade-out');
-    startScreen.addEventListener('transitionend', () => {
-      startScreen.classList.add('hidden');
+    // Transition screens: fade out character select, show game
+    charScreen.classList.add('fade-out');
+    charScreen.addEventListener('transitionend', () => {
+      charScreen.classList.add('hidden');
       gameScreen.classList.remove('hidden');
     }, { once: true });
 
@@ -343,20 +372,57 @@ const callbacks = {
 // ==========================================================================
 // Wire up start-screen buttons
 // ==========================================================================
-// PLAY   -> changeState("GAMEPLAY")  -> creates cards & shows game
-// SETTINGS / EXIT -> placeholders for now
+// PLAY -> CHARACTER_SELECT -> player picks a character -> GAMEPLAY
 // ==========================================================================
 
 document.getElementById('play-btn').addEventListener('click', () => {
-  game.changeState("GAMEPLAY");
+  game.changeState("CHARACTER_SELECT");
 });
 
-document.getElementById('settings-btn').addEventListener('click', () => {
-  alert('Settings coming soon!');
+// ==========================================================================
+// Wire up character-select-screen buttons
+// ==========================================================================
+// The four character names from the image
+const CHARACTER_NAMES = ['Invincible', 'Atom Eve', 'Robot', 'Omni-Man'];
+
+// Character portrait button positions for the highlight overlay
+const CHAR_POSITIONS = {
+  'Invincible': { left: '2%',  top: '12%', width: '23%', height: '70%' },
+  'Atom Eve':   { left: '26%', top: '12%', width: '23%', height: '70%' },
+  'Robot':      { left: '50%', top: '12%', width: '23%', height: '70%' },
+  'Omni-Man':   { left: '74%', top: '12%', width: '23%', height: '70%' },
+};
+
+// Click on a character portrait to select them
+document.querySelectorAll('.char-btn[data-character]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const charName = btn.dataset.character;
+    game.selectedCharacter = charName;
+
+    // Show highlight over the selected character
+    const highlight = document.getElementById('char-highlight');
+    const pos = CHAR_POSITIONS[charName];
+    highlight.style.left   = pos.left;
+    highlight.style.top    = pos.top;
+    highlight.style.width  = pos.width;
+    highlight.style.height = pos.height;
+    highlight.classList.remove('hidden');
+
+    // Enable the START GAME button
+    document.getElementById('char-start').disabled = false;
+  });
 });
 
-document.getElementById('exit-btn').addEventListener('click', () => {
-  alert('Thanks for playing!');
+// BACK button -> return to start screen
+document.getElementById('char-back').addEventListener('click', () => {
+  game.changeState("MAIN_MENU");
+});
+
+// START GAME button -> begin gameplay with selected character
+document.getElementById('char-start').addEventListener('click', () => {
+  if (game.selectedCharacter) {
+    game.changeState("GAMEPLAY");
+  }
 });
 
 // The game starts in MAIN_MENU (set by the constructor).

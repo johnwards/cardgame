@@ -912,16 +912,15 @@ body {
 /* ============================================================
    11. START SCREEN
    ============================================================
-   Uses the actual reference image as the full background.
-   Transparent buttons are positioned over the image's drawn
-   PLAY, SETTINGS, and EXIT areas so they are clickable.
+   Uses the loading image as the full background with a single
+   PLAY button positioned over the drawn button area.
    ============================================================ */
 
 #start-screen {
     position: fixed;
     inset: 0;
     z-index: 2000;
-    background: url('start-bg.jpg') center/cover no-repeat;
+    background: url('images/loading.jpeg') center/cover no-repeat;
     background-color: #d4712a;
     transition: opacity 0.4s ease, visibility 0.4s ease;
 }
@@ -931,7 +930,7 @@ body {
     visibility: hidden;
 }
 
-/* Invisible clickable buttons positioned over the image's drawn buttons */
+/* Invisible clickable button positioned over the image's drawn button */
 .start-btn {
     position: absolute;
     background: transparent;
@@ -954,25 +953,111 @@ body {
 /* PLAY button - positioned over the "PLAY" text in the image */
 .start-btn-play {
     left: 7%;
-    top: 33%;
+    top: 43%;
     width: 32%;
-    height: 16%;
+    height: 18%;
 }
 
-/* SETTINGS button - positioned over the "SETTINGS" text in the image */
-.start-btn-settings {
-    left: 7%;
-    top: 55%;
-    width: 32%;
-    height: 16%;
+
+/* ============================================================
+   12. CHARACTER SELECT SCREEN
+   ============================================================
+   Uses the character select image as background. Invisible
+   buttons are positioned over each character portrait and the
+   START GAME / BACK buttons.
+   ============================================================ */
+
+#character-select-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: url('images/screenselector.jpeg') center/cover no-repeat;
+    background-color: #3a2a10;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
 }
 
-/* EXIT button - positioned over the "EXIT" text in the image */
-.start-btn-exit {
-    right: 3%;
-    top: 3%;
-    width: 10%;
+#character-select-screen.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Invisible clickable buttons over character portraits */
+.char-btn {
+    position: absolute;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: transparent;
+    font-size: 0;
+}
+
+.char-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.char-btn:active {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Character portrait hit areas - 4 columns across the middle */
+.char-btn-invincible {
+    left: 2%;
+    top: 12%;
+    width: 23%;
+    height: 70%;
+}
+
+.char-btn-atom-eve {
+    left: 26%;
+    top: 12%;
+    width: 23%;
+    height: 70%;
+}
+
+.char-btn-robot {
+    left: 50%;
+    top: 12%;
+    width: 23%;
+    height: 70%;
+}
+
+.char-btn-omni-man {
+    left: 74%;
+    top: 12%;
+    width: 23%;
+    height: 70%;
+}
+
+/* BACK button - top right */
+.char-btn-back {
+    right: 2%;
+    top: 1%;
+    width: 14%;
     height: 10%;
+}
+
+/* START GAME button - bottom right */
+.char-btn-start {
+    right: 8%;
+    bottom: 2%;
+    width: 30%;
+    height: 12%;
+}
+
+.char-btn-start:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* Highlight overlay shown behind the selected character */
+.char-highlight {
+    position: absolute;
+    border: 4px solid var(--retro-gold);
+    background: rgba(244, 197, 66, 0.25);
+    box-shadow: 0 0 20px rgba(244, 197, 66, 0.5);
+    pointer-events: none;
+    transition: left 0.2s ease, opacity 0.2s ease;
+    z-index: 1;
 }
 
 /* --- Game Screen Transition --- */

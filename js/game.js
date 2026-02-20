@@ -33,7 +33,7 @@ import { CARD_TYPES, BASIC_TYPES, createCard, createDeck, shuffleDeck } from './
 // of defence) and the Viltrumite Attacks are only in the draw pile, never
 // dealt directly to a player's starting hand.
 
-function createGameState() {
+function createGameState(selectedCharacter = null) {
   // Step 1: Create all 50 cards
   const allCards = createDeck();
 
@@ -47,8 +47,19 @@ function createGameState() {
 
   // Step 4: Create the four players and deal their starting hands
   // Each player gets 1 Hero Assist card + 7 action/basic cards = 8 cards
+  // The selected character is the human player; remaining names go to CPUs
+  const allCharacters = ['Invincible', 'Atom Eve', 'Robot', 'Omni-Man'];
+  const humanName = selectedCharacter || 'You';
+  const cpuNames = allCharacters.filter(name => name !== selectedCharacter);
+
+  // Shuffle the CPU names so they get random assignments
+  for (let i = cpuNames.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cpuNames[i], cpuNames[j]] = [cpuNames[j], cpuNames[i]];
+  }
+
   const players = {};
-  const playerNames = ['You', 'CPU 1', 'CPU 2', 'CPU 3'];
+  const playerNames = [humanName, ...cpuNames];
 
   for (let i = 0; i < 4; i++) {
     // Give one Hero Assist card from our separated pile
