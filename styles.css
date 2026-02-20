@@ -1,38 +1,12 @@
-/* ============================================================
-   EXPLODING VILTRUMITES - Card Game Stylesheet
-   ============================================================
-   A teaching project for A-Level Computer Science students.
-
-   This CSS file is organised into clear sections:
-   1. CSS Custom Properties (variables)
-   2. Reset & Base Styles
-   3. Animations (keyframes)
-   4. Layout (header, grid, sidebars)
-   5. Header Bar
-   6. Left Sidebar (CPU Players)
-   7. Center Game Area (draw pile, discard, status)
-   8. Right Sidebar (Player Hand & Cards)
-   9. Modals & Overlays
-   10. Utility Classes
-   ============================================================ */
-
-
-/* ============================================================
-   1. CSS CUSTOM PROPERTIES
-   ============================================================
-   Variables let us reuse colours and values throughout the file.
-   Change a variable here and it updates everywhere it's used.
-   ============================================================ */
 :root {
-    --color-primary: #2a4494;    /* Retro blue  - buttons, links     */
-    --color-success: #2d8b46;    /* Retro green - alive, playable    */
-    --color-danger: #c0392b;     /* Retro red   - eliminated         */
-    --color-warning: #f4c542;    /* Retro gold  - basic pairs, warnings*/
-    --color-purple: #5e3c8f;     /* Retro purple - favor, special    */
-    --color-bg-start: #e8781e;   /* Retro orange (no gradient)       */
-    --color-bg-end: #e8781e;     /* Same — kills the gradient        */
+    --color-primary: #2a4494;
+    --color-success: #2d8b46;
+    --color-danger: #c0392b;
+    --color-warning: #f4c542;
+    --color-purple: #5e3c8f;
+    --color-bg-start: #e8781e;
+    --color-bg-end: #e8781e;
 
-    /* Retro pixel-art theme palette */
     --retro-orange: #e8781e;
     --retro-orange-dark: #c45e10;
     --retro-orange-panel: #d06818;
@@ -46,13 +20,6 @@
     --font-pixel: 'Press Start 2P', cursive;
 }
 
-
-/* ============================================================
-   2. RESET & BASE STYLES
-   ============================================================
-   A minimal reset removes default browser spacing and sets
-   a consistent box-sizing model across all elements.
-   ============================================================ */
 *,
 *::before,
 *::after {
@@ -62,44 +29,30 @@
 }
 
 body {
-    /* Fill the entire viewport with no scrolling */
     height: 100vh;
     overflow: hidden;
     font-family: var(--font-pixel);
-    /* Solid retro orange background — no gradients */
     background: var(--retro-orange);
     color: #1e293b;
 }
 
-
-/* ============================================================
-   3. ANIMATIONS (KEYFRAMES)
-   ============================================================
-   @keyframes define reusable animations we can apply with
-   the 'animation' property on any element.
-   ============================================================ */
-
-/* Gentle scale pulse - used for active players, turn indicators */
 @keyframes pulse {
     0%   { transform: scale(1); }
     50%  { transform: scale(1.05); }
     100% { transform: scale(1); }
 }
 
-/* Vertical bounce - used for "THINKING..." text */
 @keyframes bounce {
     0%   { transform: translateY(0); }
     50%  { transform: translateY(-5px); }
     100% { transform: translateY(0); }
 }
 
-/* Fade in from transparent - used for modals and status banners */
 @keyframes fadeIn {
     from { opacity: 0; }
     to   { opacity: 1; }
 }
 
-/* Slide up while fading in - used for modal appearance */
 @keyframes slideUp {
     from {
         transform: translateY(20px);
@@ -111,36 +64,18 @@ body {
     }
 }
 
-
-/* ============================================================
-   4. LAYOUT - MAIN GRID
-   ============================================================
-   The game uses a three-column CSS Grid layout:
-   - Left sidebar  (~250px) for CPU players
-   - Center area   (flexible) for the game board
-   - Right sidebar (~300px) for the human player's hand
-   ============================================================ */
-/* Body fills the viewport; the game-screen wrapper handles flex layout */
 body {
     display: flex;
     flex-direction: column;
 }
 
-/* The three-column grid fills the remaining space below the header */
 #game-layout {
     flex: 1;
     display: grid;
-    grid-template-columns: 250px 1fr 300px; /* left, center, right */
-    min-height: 0;                          /* Prevent grid blowout */
+    grid-template-columns: 250px 1fr 300px;
+    min-height: 0;
 }
 
-
-/* ============================================================
-   5. HEADER BAR
-   ============================================================
-   A solid dark header bar spans the full width of the grid.
-   Uses retro pixel-art styling with gold accents.
-   ============================================================ */
 #header {
     display: flex;
     justify-content: space-between;
@@ -150,14 +85,12 @@ body {
     border-bottom: 4px solid var(--retro-gold);
 }
 
-/* Header child divs sit items in a row */
 #header > div {
     display: flex;
     align-items: center;
     gap: 12px;
 }
 
-/* Game title text */
 #header h1 {
     font-size: 1rem;
     font-weight: 700;
@@ -165,7 +98,6 @@ body {
     text-shadow: 2px 2px 0 #000;
 }
 
-/* Turn counter badge - rectangular retro style */
 .turn-counter {
     display: inline-flex;
     align-items: center;
@@ -179,7 +111,6 @@ body {
     color: #ffffff;
 }
 
-/* Current player indicator with animation */
 .current-player-indicator {
     font-size: 0.65rem;
     font-weight: 600;
@@ -191,13 +122,6 @@ body {
     color: var(--color-success);
 }
 
-
-/* ============================================================
-   6. LEFT SIDEBAR - CPU PLAYERS
-   ============================================================
-   Shows each CPU player as a card with their status.
-   Solid retro orange panel with pixel-art borders.
-   ============================================================ */
 #cpu-sidebar {
     background: var(--retro-orange-dark);
     padding: 16px;
@@ -215,7 +139,6 @@ body {
     text-shadow: 2px 2px 0 #000;
 }
 
-/* Individual CPU player card */
 .cpu-player-card {
     background: var(--retro-brown-dark);
     border: 3px solid var(--retro-brown);
@@ -226,7 +149,6 @@ body {
     color: #ffffff;
 }
 
-/* Active player highlight */
 .cpu-player-card.active {
     background: var(--retro-brown);
     border-color: var(--retro-gold);
@@ -234,14 +156,12 @@ body {
     animation: pulse 2s ease-in-out infinite;
 }
 
-/* Eliminated player - red tint, dimmed */
 .cpu-player-card.eliminated {
     background: #3a1a1a;
     border-color: var(--retro-red);
     opacity: 0.6;
 }
 
-/* Player name row */
 .cpu-player-card .player-name {
     font-weight: 700;
     font-size: 0.6rem;
@@ -249,7 +169,6 @@ body {
     color: var(--retro-gold);
 }
 
-/* Card count and status row */
 .cpu-player-card .player-info {
     font-size: 0.55rem;
     color: #cccccc;
@@ -258,7 +177,6 @@ body {
     align-items: center;
 }
 
-/* "THINKING..." bounce animation text */
 .thinking-text {
     display: inline-block;
     font-size: 0.5rem;
@@ -268,7 +186,6 @@ body {
     margin-top: 6px;
 }
 
-/* Status badges: ALIVE (green) and ELIMINATED (red) */
 .status-badge {
     display: inline-block;
     padding: 2px 8px;
@@ -292,13 +209,6 @@ body {
     color: #ffffff;
 }
 
-
-/* ============================================================
-   7. CENTER GAME AREA
-   ============================================================
-   The main game board: status banner, draw/discard piles,
-   and the viltrumite placement bar.
-   ============================================================ */
 #game-area {
     display: flex;
     flex-direction: column;
@@ -308,8 +218,6 @@ body {
     overflow-y: auto;
 }
 
-/* --- Status Banner --- */
-/* A coloured bar at the top of the center area showing game events */
 .status-banner {
     width: 100%;
     padding: 12px 20px;
@@ -324,7 +232,6 @@ body {
     animation: fadeIn 0.3s ease;
 }
 
-/* Banner colour variants based on event type */
 .status-banner.neutral {
     background: var(--retro-brown-dark);
     color: #ffffff;
@@ -347,8 +254,6 @@ body {
     animation: fadeIn 0.3s ease, bounce 1s ease-in-out infinite;
 }
 
-/* --- Draw & Discard Piles --- */
-/* Two card-like boxes displayed side by side */
 #piles-container {
     display: flex;
     align-items: center;
@@ -378,12 +283,10 @@ body {
     transform: scale(1.03);
 }
 
-/* Large emoji on the pile card */
 .pile-card .pile-emoji {
     font-size: 2.5rem;
 }
 
-/* Label text (e.g., "Draw Pile", "Discard") */
 .pile-card .pile-label {
     font-size: 0.5rem;
     font-weight: 600;
@@ -392,29 +295,24 @@ body {
     letter-spacing: 0.05em;
 }
 
-/* Card count number */
 .pile-card .pile-count {
     font-size: 0.8rem;
     font-weight: 700;
     color: #ffffff;
 }
 
-/* Name of the top card on the discard pile */
 .pile-subtext {
     font-size: 0.45rem;
     color: var(--retro-gold);
     font-weight: 500;
 }
 
-/* Lightning bolt divider between the two piles */
 .pile-divider {
     font-size: 2rem;
     color: var(--retro-gold);
     user-select: none;
 }
 
-/* --- Viltrumite Attack Placement Bar --- */
-/* Shown when a player must place a Viltrumite Attack back in the deck */
 .viltrumite-attack-placement-bar {
     width: 100%;
     max-width: 480px;
@@ -460,12 +358,6 @@ body {
     box-shadow: 5px 5px 0 #000;
 }
 
-
-/* ============================================================
-   8. RIGHT SIDEBAR - PLAYER HAND
-   ============================================================
-   Shows the human player's cards, draw button, and turn status.
-   ============================================================ */
 #player-sidebar {
     background: var(--retro-orange-dark);
     padding: 16px;
@@ -476,7 +368,6 @@ body {
     gap: 12px;
 }
 
-/* Player header with card count */
 #player-header {
     display: flex;
     justify-content: space-between;
@@ -498,7 +389,6 @@ body {
     color: #ffffff;
 }
 
-/* --- Turn Indicator --- */
 .turn-indicator {
     display: inline-block;
     padding: 6px 16px;
@@ -525,7 +415,6 @@ body {
     color: #cccccc;
 }
 
-/* --- Draw Button --- */
 .draw-button {
     width: 100%;
     padding: 12px;
@@ -546,7 +435,6 @@ body {
     box-shadow: 6px 6px 0 #000;
 }
 
-/* Disabled state - grey and non-interactive */
 .draw-button:disabled {
     background: var(--retro-brown);
     border-color: var(--retro-brown-dark);
@@ -555,15 +443,12 @@ body {
     cursor: not-allowed;
 }
 
-/* --- Cards Grid --- */
-/* Two-column grid layout for the player's hand cards */
 .cards-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;  /* Two equal columns */
+    grid-template-columns: 1fr 1fr;
     gap: 10px;
 }
 
-/* --- Individual Card Tile --- */
 .card-tile {
     background: var(--retro-brown-dark);
     border-radius: 0;
@@ -579,34 +464,27 @@ body {
     color: #ffffff;
 }
 
-/* Large emoji on the card */
 .card-tile .card-emoji {
     font-size: 2rem;
 }
 
-/* Card name text */
 .card-tile .card-name {
     font-weight: 700;
     font-size: 0.5rem;
     color: #ffffff;
 }
 
-/* Card type label (e.g., "Attack", "Skip") */
 .card-tile .card-type {
     font-size: 0.4rem;
     color: #cccccc;
 }
 
-/* Action label at the bottom (e.g., "Play", "Choose target") */
 .card-tile .card-action {
     font-size: 0.45rem;
     font-weight: 600;
     margin-top: 4px;
 }
 
-/* --- Card State Variants --- */
-
-/* Playable cards - green border, interactive */
 .card-tile.playable {
     border-color: var(--color-success);
     cursor: pointer;
@@ -617,7 +495,6 @@ body {
     box-shadow: 5px 5px 0 #000;
 }
 
-/* Basic pair available - gold border with "PAIR!" label */
 .card-tile.basic-pair {
     border-color: var(--retro-gold);
     cursor: pointer;
@@ -632,7 +509,6 @@ body {
     color: var(--retro-gold);
 }
 
-/* Viltrumite Attack card - red border, "DANGER!" label */
 .card-tile.viltrumite-attack {
     border-color: var(--retro-red);
 }
@@ -641,7 +517,6 @@ body {
     color: var(--retro-red);
 }
 
-/* Hero Assist card - green border, "SAFETY" label */
 .card-tile.hero-assist {
     border-color: var(--color-success);
 }
@@ -650,15 +525,12 @@ body {
     color: var(--color-success);
 }
 
-/* Non-playable cards - dimmed */
 .card-tile.non-playable {
     border-color: #555;
     opacity: 0.5;
     cursor: not-allowed;
 }
 
-/* --- Favor Give Mode --- */
-/* When the player must choose a card to give during a Favor action */
 .favor-instruction {
     width: 100%;
     padding: 10px 16px;
@@ -673,21 +545,11 @@ body {
     animation: fadeIn 0.3s ease;
 }
 
-/* In favor mode, cards get purple hover borders */
 .favor-mode .card-tile:hover {
     border-color: var(--color-purple);
     box-shadow: 5px 5px 0 #000;
 }
 
-
-/* ============================================================
-   9. MODALS & OVERLAYS
-   ============================================================
-   Modals appear on top of the game for important interactions
-   (game over, attack choices, target selection, etc.).
-   ============================================================ */
-
-/* Dark overlay behind the modal */
 .modal-overlay {
     position: fixed;
     top: 0;
@@ -702,7 +564,6 @@ body {
     animation: fadeIn 0.3s ease;
 }
 
-/* Modal content box */
 .modal-content {
     background: var(--retro-brown-dark);
     border: 4px solid var(--retro-gold);
@@ -730,7 +591,6 @@ body {
     line-height: 2;
 }
 
-/* Game Over modal - solid retro purple bg */
 .modal-content.game-over {
     background: var(--color-purple);
     border-color: #7a50b0;
@@ -742,7 +602,6 @@ body {
     color: #ffffff;
 }
 
-/* Attack modal - solid retro red bg */
 .modal-content.attack {
     background: var(--retro-red);
     border-color: #e74c3c;
@@ -754,7 +613,6 @@ body {
     color: #ffffff;
 }
 
-/* --- Modal Buttons --- */
 .modal-buttons {
     display: flex;
     gap: 10px;
@@ -780,13 +638,11 @@ body {
     box-shadow: 5px 5px 0 #000;
 }
 
-/* Primary action button (retro blue bg, gold text) */
 .modal-button.primary {
     background: var(--retro-blue);
     color: var(--retro-gold);
 }
 
-/* Secondary action button (brown bg) */
 .modal-button.secondary {
     background: var(--retro-brown);
     border-color: var(--retro-brown-dark);
@@ -797,8 +653,6 @@ body {
     background: var(--retro-brown-dark);
 }
 
-/* --- Modal Player/Card List --- */
-/* Used for target selection and similar modal lists */
 .modal-list {
     display: flex;
     flex-direction: column;
@@ -826,19 +680,10 @@ body {
     box-shadow: 5px 5px 0 #000;
 }
 
-
-/* ============================================================
-   10. UTILITY CLASSES
-   ============================================================
-   Small helper classes for common patterns.
-   ============================================================ */
-
-/* Hide an element completely - !important overrides specific display rules */
 .hidden {
     display: none !important;
 }
 
-/* Help text at the bottom of the player sidebar */
 .help-text {
     font-size: 0.45rem;
     color: var(--retro-gold);
@@ -846,7 +691,6 @@ body {
     margin-top: auto;
 }
 
-/* Colour helpers for status text */
 .text-success {
     color: var(--color-success);
 }
@@ -871,12 +715,10 @@ body {
     color: #ffffff;
 }
 
-/* Retro colour helpers */
 .text-retro-green {
     color: var(--color-success);
 }
 
-/* --- Modal inline-style replacements --- */
 .modal-highlight {
     font-size: 0.7rem;
     font-weight: 700;
@@ -897,7 +739,6 @@ body {
     margin-bottom: 16px;
 }
 
-/* See the Future: card type highlights */
 .stf-viltrumite-attack {
     background: #5a1a10;
     border-left: 4px solid var(--retro-red);
@@ -907,14 +748,6 @@ body {
     background: #1a4a20;
     border-left: 4px solid var(--color-success);
 }
-
-
-/* ============================================================
-   11. START SCREEN
-   ============================================================
-   Uses the loading image as the full background with a single
-   PLAY button positioned over the drawn button area.
-   ============================================================ */
 
 #start-screen {
     position: fixed;
@@ -930,7 +763,6 @@ body {
     visibility: hidden;
 }
 
-/* Invisible clickable button positioned over the image's drawn button */
 .start-btn {
     position: absolute;
     background: transparent;
@@ -940,7 +772,6 @@ body {
     font-size: 0;
 }
 
-/* Hover feedback - subtle highlight so users know it's clickable */
 .start-btn:hover {
     background: rgba(255, 255, 255, 0.15);
     border-radius: 4px;
@@ -950,22 +781,12 @@ body {
     background: rgba(255, 255, 255, 0.25);
 }
 
-/* PLAY button - positioned over the "PLAY" text in the image */
 .start-btn-play {
     left: 7%;
     top: 43%;
     width: 32%;
     height: 18%;
 }
-
-
-/* ============================================================
-   12. CHARACTER SELECT SCREEN
-   ============================================================
-   Uses the character select image as background. Invisible
-   buttons are positioned over each character portrait and the
-   START GAME / BACK buttons.
-   ============================================================ */
 
 #character-select-screen {
     position: fixed;
@@ -981,7 +802,6 @@ body {
     visibility: hidden;
 }
 
-/* Invisible clickable buttons over character portraits */
 .char-btn {
     position: absolute;
     background: transparent;
@@ -999,7 +819,6 @@ body {
     background: rgba(255, 255, 255, 0.2);
 }
 
-/* Character portrait hit areas - 4 columns across the middle */
 .char-btn-invincible {
     left: 2%;
     top: 12%;
@@ -1028,7 +847,6 @@ body {
     height: 70%;
 }
 
-/* BACK button - top right */
 .char-btn-back {
     right: 2%;
     top: 1%;
@@ -1036,7 +854,6 @@ body {
     height: 10%;
 }
 
-/* START GAME button - bottom right */
 .char-btn-start {
     right: 8%;
     bottom: 2%;
@@ -1049,7 +866,6 @@ body {
     opacity: 0.5;
 }
 
-/* Highlight overlay shown behind the selected character */
 .char-highlight {
     position: absolute;
     border: 4px solid var(--retro-gold);
@@ -1060,7 +876,6 @@ body {
     z-index: 1;
 }
 
-/* --- Game Screen Transition --- */
 #game-screen {
     display: flex;
     flex-direction: column;
