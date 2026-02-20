@@ -15,14 +15,27 @@
 
   <!-- ============================================
        START SCREEN
-       Retro pixel-art landing page with PLAY,
-       SETTINGS, and EXIT buttons.
+       Retro pixel-art landing page with PLAY button.
        ============================================ -->
   <div id="start-screen">
-    <!-- Clickable buttons positioned over the background image -->
     <button class="start-btn start-btn-play" id="play-btn">PLAY</button>
-    <button class="start-btn start-btn-settings" id="settings-btn">SETTINGS</button>
-    <button class="start-btn start-btn-exit" id="exit-btn">EXIT</button>
+  </div>
+
+  <!-- ============================================
+       CHARACTER SELECT SCREEN
+       Player picks their character. The remaining
+       three names are assigned to CPUs randomly.
+       ============================================ -->
+  <div id="character-select-screen" class="hidden">
+    <!-- Invisible buttons positioned over the character portraits -->
+    <button class="char-btn char-btn-invincible" id="char-invincible" data-character="Invincible">INVINCIBLE</button>
+    <button class="char-btn char-btn-atom-eve" id="char-atom-eve" data-character="Atom Eve">ATOM EVE</button>
+    <button class="char-btn char-btn-robot" id="char-robot" data-character="Robot">ROBOT</button>
+    <button class="char-btn char-btn-omni-man" id="char-omni-man" data-character="Omni-Man">OMNI-MAN</button>
+    <button class="char-btn char-btn-back" id="char-back">BACK</button>
+    <button class="char-btn char-btn-start" id="char-start" disabled>START GAME</button>
+    <!-- Highlight overlay for selected character -->
+    <div id="char-highlight" class="char-highlight hidden"></div>
   </div>
 
   <!-- ============================================

@@ -84,7 +84,7 @@ function renderHeader(state) {
   if (state.gameover) {
     playerName.textContent = 'Game Over!';
   } else if (state.currentPlayer === 0) {
-    playerName.textContent = 'YOUR TURN!';
+    playerName.textContent = `${state.players[0].name.toUpperCase()}'S TURN!`;
     playerName.classList.add('text-retro-green');
   } else {
     const cpuName = state.players[state.currentPlayer].name;
@@ -168,7 +168,7 @@ function renderStatusBanner(state) {
   // Priority 1: Human is placing a countered Viltrumite Attack
   if (state.pendingViltrumiteAttack && state.pendingPlayer === 0) {
     banner.className = 'status-banner hero-assist';
-    banner.textContent = 'You countered it! Choose where to place the Viltrumite Attack...';
+    banner.textContent = `${humanPlayer.name} countered it! Choose where to place the Viltrumite Attack...`;
     return;
   }
 
@@ -191,14 +191,14 @@ function renderStatusBanner(state) {
   // Priority 4: Human is eliminated
   if (humanPlayer.isEliminated) {
     banner.className = 'status-banner elimination';
-    banner.textContent = "You've been eliminated! \u{1F480}";
+    banner.textContent = `${humanPlayer.name} has been eliminated! \u{1F480}`;
     return;
   }
 
   // Priority 5: It's the human's turn
   if (state.currentPlayer === 0 && !state.gameover) {
     banner.className = 'status-banner neutral';
-    banner.textContent = 'Your turn - play a card or draw';
+    banner.textContent = `${humanPlayer.name}'s turn - play a card or draw`;
     return;
   }
 
@@ -303,7 +303,7 @@ function renderPlayerSidebar(state, callbacks) {
   clearElement(turnIndicator);
   if (state.currentPlayer === 0 && !humanPlayer.isEliminated && !state.gameover) {
     turnIndicator.className = 'turn-indicator your-turn';
-    turnIndicator.textContent = 'YOUR TURN! \u{1F3AE}';
+    turnIndicator.textContent = `${humanPlayer.name.toUpperCase()}'S TURN! \u{1F3AE}`;
   } else {
     turnIndicator.className = 'turn-indicator waiting';
     turnIndicator.textContent = 'WAITING...';
@@ -510,11 +510,13 @@ function renderFavorBanner(state) {
 function renderHelpText(state) {
   const helpText = document.getElementById('help-text');
 
+  const playerName = state.players[0].name;
+
   if (state.gameover) {
     helpText.textContent = 'Game over! Check the results above.';
   } else if (state.favorTarget === 0 && state.pendingFavor !== null) {
     const requesterName = state.players[state.pendingFavor].name;
-    helpText.textContent = `You must give a card to ${requesterName}.`;
+    helpText.textContent = `${playerName} must give a card to ${requesterName}.`;
   } else if (state.pendingViltrumiteAttack && state.pendingPlayer === 0) {
     helpText.textContent = 'Choose where to place the Viltrumite Attack in the deck.';
   } else if (state.seeTheFutureCards) {
@@ -522,7 +524,7 @@ function renderHelpText(state) {
   } else if (state.currentPlayer === 0) {
     helpText.textContent = 'Play cards or draw to end your turn.';
   } else if (state.players[0].isEliminated) {
-    helpText.textContent = 'You have been eliminated. Watch the rest of the game!';
+    helpText.textContent = `${playerName} has been eliminated. Watch the rest of the game!`;
   } else {
     const cpuName = state.players[state.currentPlayer].name;
     helpText.textContent = `Waiting for ${cpuName}...`;
